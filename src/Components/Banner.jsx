@@ -22,7 +22,7 @@ export default function Home() {
       typeSpeed: 50,
       backSpeed: 10,
       backDelay: 100,
-      loop: true
+      loop: true,
     });
 
     return () => {
@@ -33,7 +33,11 @@ export default function Home() {
   return (
     <div
       id="home"
-      style={{ backgroundImage: `url(${b1})`, backgroundSize: "cover", backgroundPosition: "center" }}
+      style={{
+        backgroundImage: `url(${b1})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }}
       className="w-full min-h-screen flex flex-col md:flex-row items-center pt-28 pb-20 px-4 md:px-12 lg:px-32 relative overflow-hidden"
     >
       {/* Decorative overlay */}
@@ -41,28 +45,54 @@ export default function Home() {
 
       <div className="relative z-10 text-white w-full md:w-3/5 flex flex-col justify-center">
         <div className="bg-black/30 backdrop-blur-md p-8 md:p-12 rounded-3xl border border-white/10 shadow-2xl">
-          <h3 className="text-2xl md:text-3xl font-medium text-orange-400">Hi, I am</h3>
-          <h1 className="mt-3 text-5xl md:text-7xl font-black tracking-tight">Shivam Raj</h1>
+          <h3 className="text-2xl md:text-3xl font-medium text-orange-400">
+            Hi, I am
+          </h3>
+          <h1 className="mt-3 text-5xl md:text-7xl font-black tracking-tight">
+            Shivam Raj
+          </h1>
           <h2 className="mt-5 text-2xl md:text-4xl font-semibold">
             And I am{" "}
-            <span className="text-orange-500 font-bold underline decoration-orange-500/30" ref={el}></span>
+            <span
+              className="text-orange-500 font-bold underline decoration-orange-500/30"
+              ref={el}
+            ></span>
           </h2>
-          
+
           <div className="mt-8 space-y-4 text-gray-200 leading-relaxed text-lg">
             <p>
-              I build <span className="text-white font-bold italic">scalable, production-ready web applications</span> with a strong focus on performance, security, and clean architecture.
+              I build{" "}
+              <span className="text-white font-bold italic">
+                scalable, production-ready web applications
+              </span>{" "}
+              with a strong focus on performance, security, and clean
+              architecture.
             </p>
             <p className="hidden md:block">
-              Specializing in <span className="text-orange-300 font-semibold">React, Next.js, and FastAPI</span>, I transform complex ideas into intuitive digital products that scale effortlessly.
+              Specializing in{" "}
+              <span className="text-orange-300 font-semibold">
+                React, Next.js, and FastAPI
+              </span>
+              , I transform complex ideas into intuitive digital products that
+              scale effortlessly.
             </p>
           </div>
 
           <div className="flex mt-10 space-x-4">
             {[
-              { icon: <FaDiscord />, link: "https://discord.com/channels/@mev" },
-              { icon: <FaTwitter />, link: "https://twitter.com/ShivamRaj_2003" },
-              { icon: <FaGithub />, link: "https://github.com/shivamraj-2003" },
-              { icon: <FaLinkedin />, link: "https://www.linkedin.com/in/shivam-raj-b8a680230/" },
+              {
+                icon: <FaDiscord />,
+                link: "https://discord.com/users/shivamraj09041",
+              },
+              {
+                icon: <FaTwitter />,
+                link: "https://twitter.com/ShivamRaj_2003",
+              },
+              { icon: <FaGithub />, link: "https://github.com/rajshivam-2003" },
+              {
+                icon: <FaLinkedin />,
+                link: "https://www.linkedin.com/in/shivam-raj-b8a680230/",
+              },
             ].map((social, idx) => (
               <a
                 key={idx}
