@@ -51,7 +51,7 @@ export default function Home() {
           <h1 className="mt-3 text-5xl md:text-7xl font-black tracking-tight">
             Shivam Raj
           </h1>
-          <h2 className="mt-5 text-2xl md:text-4xl font-semibold">
+          <h2 className="mt-5 text-2xl md:text-4xl font-semibold min-h-[4.5rem] md:min-h-[3rem] leading-snug">
             And I am{" "}
             <span
               className="text-orange-500 font-bold underline decoration-orange-500/30"
