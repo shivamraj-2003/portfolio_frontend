@@ -10,14 +10,16 @@ const Experience = () => {
     {
       role: "Frontend Developer",
       company: "Remote Bricks",
-      period: "January 2025 - October 2025",
+      period: "January 2025 - July 2026",
       location: "Remote",
       certificate: null,
       achievements: [
-        "Engineered a scalable B2B SaaS platform with robust frontend architecture and implemented secure Single Sign-On (SSO) using AWS Cognito for seamless workspace access",
+        "Engineered a scalable, AI-native B2B SaaS platform with robust frontend architecture and implemented secure Single Sign-On (SSO) using AWS Cognito for seamless workspace access",
+        "Integrated a predictive analytics module that surfaces trend forecasts and anomaly alerts from historical data, helping teams act before issues escalate",
+        "Built an AI copilot panel offering context-aware suggestions, natural-language querying, and guided workflows directly inside the product",
         "Architected advanced nested filters with dynamic AND/OR logic, enabling granular data exploration across complex datasets",
         "Implemented server-side sorting, filtering, searching, and pagination to efficiently manage large datasets, improving performance by 35%",
-        "Built a real-time Alert Module to track system events and trigger notifications, reducing manual monitoring efforts by 40%",
+        "Built a real-time Alert Module powered by predictive thresholds to track system events and trigger proactive notifications, reducing manual monitoring efforts by 40%",
         "Developed a workspace management system with role-based access control (RBAC), enhancing team collaboration and data security",
         "Led UX improvements and resolved critical frontend issues, reducing user-reported problems by 25%",
       ],
@@ -72,7 +74,7 @@ const Experience = () => {
           <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
             Professional Experience
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-blue-500 to-orange-500 mx-auto mb-6"></div>
+          <div className="w-20 h-1 bg-gradient-to-r from-orange-500 to-red-500 mx-auto mb-6"></div>
           <p className="text-gray-600 text-lg max-w-3xl mx-auto">
             A journey of growth and impact across diverse projects and
             technologies
@@ -82,12 +84,12 @@ const Experience = () => {
         {/* Timeline Container */}
         <div className="relative">
           {/* Timeline Line */}
-          <div className="hidden lg:block absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-gradient-to-b from-blue-400 via-orange-400 to-blue-400"></div>
+          <div className="hidden lg:block absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-gradient-to-b from-orange-400 via-red-400 to-orange-400"></div>
 
           {experiences.map((experience, index) => (
             <div key={index} className="relative mb-12">
               {/* Timeline Indicator */}
-              <div className="hidden lg:flex absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-gradient-to-r from-blue-500 to-orange-500 rounded-full border-4 border-white shadow-lg"></div>
+              <div className="hidden lg:flex absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-gradient-to-r from-orange-500 to-red-500 rounded-full border-4 border-white shadow-lg"></div>
 
               {/* Experience Card */}
               <div
@@ -97,14 +99,14 @@ const Experience = () => {
                     : "lg:ml-auto lg:pl-16"
                 }`}
               >
-                <div className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden group hover:border-blue-100">
+                <div className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden group hover:border-orange-100">
                   {/* Card Header */}
                   <div className="bg-gradient-to-r from-gray-50 to-white p-6 border-b border-gray-100">
                     <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4">
                       <div>
                         <div className="flex items-center gap-2 mb-2">
-                          <div className="w-3 h-3 bg-gradient-to-r from-blue-500 to-orange-500 rounded-full"></div>
-                          <h3 className="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition-colors">
+                          <div className="w-3 h-3 bg-gradient-to-r from-orange-500 to-red-500 rounded-full"></div>
+                          <h3 className="text-xl font-bold text-gray-800 group-hover:text-orange-600 transition-colors">
                             {experience.role}
                           </h3>
                         </div>
@@ -129,7 +131,7 @@ const Experience = () => {
                       </div>
 
                       <div className="flex flex-col items-start sm:items-end gap-2">
-                        <span className="inline-block px-3 py-1 bg-gradient-to-r from-blue-50 to-orange-50 text-blue-700 text-sm font-semibold rounded-full border border-blue-100">
+                        <span className="inline-block px-3 py-1 bg-gradient-to-r from-orange-50 to-red-50 text-orange-700 text-sm font-semibold rounded-full border border-orange-100">
                           {experience.period}
                         </span>
                         <div className="flex items-center gap-2 text-gray-500 text-sm">
@@ -180,7 +182,7 @@ const Experience = () => {
                       {experience.achievements.map((achievement, idx) => (
                         <div
                           key={idx}
-                          className="text-gray-700 leading-relaxed pl-3 border-l-2 border-blue-100 hover:border-orange-300 transition-colors duration-200"
+                          className="text-gray-700 leading-relaxed pl-3 border-l-2 border-orange-100 hover:border-orange-300 transition-colors duration-200"
                         >
                           {achievement}
                         </div>
@@ -194,7 +196,7 @@ const Experience = () => {
                           href={experience.certificate}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 font-medium transition-colors group/link"
+                          className="inline-flex items-center gap-2 text-orange-600 hover:text-orange-800 font-medium transition-colors group/link"
                         >
                           <svg
                             className="w-5 h-5 group-hover/link:translate-x-1 transition-transform"
@@ -216,7 +218,7 @@ const Experience = () => {
                   </div>
 
                   {/* Accent Border */}
-                  <div className="h-1 bg-gradient-to-r from-blue-500 via-orange-500 to-blue-500"></div>
+                  <div className="h-1 bg-gradient-to-r from-orange-500 via-red-500 to-orange-500"></div>
                 </div>
               </div>
             </div>
@@ -225,9 +227,9 @@ const Experience = () => {
 
         {/* Call to Action */}
         <div className="text-center mt-16">
-          <div className="inline-flex items-center gap-4 px-8 py-4 bg-gradient-to-r from-blue-50 to-orange-50 rounded-2xl border border-blue-100">
+          <div className="inline-flex items-center gap-4 px-8 py-4 bg-gradient-to-r from-orange-50 to-red-50 rounded-2xl border border-orange-100">
             <svg
-              className="w-8 h-8 text-blue-600"
+              className="w-8 h-8 text-orange-600"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"

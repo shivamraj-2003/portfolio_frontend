@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 import Typed from "typed.js";
 import { Link } from "react-scroll";
 import { trackVisit } from "../utils/analytics";
-import p1 from "../images/p1.jpg";
+import p1 from "../images/photo.jpeg";
 import b1 from "../images/banner_wallpaper.svg";
 import { FaDiscord, FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
 

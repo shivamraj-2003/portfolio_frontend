@@ -42,22 +42,22 @@ export default function About() {
       value: "3+",
       label: "Satisfied",
       suffix: "Clients",
-      icon: <FaUserTie className="text-blue-500" />,
-      gradient: "from-blue-100 to-cyan-100",
+      icon: <FaUserTie className="text-orange-500" />,
+      gradient: "from-orange-100 to-amber-100",
     },
     {
       value: "24/7",
       label: "Dedicated",
       suffix: "Support",
-      icon: <FaShieldAlt className="text-purple-500" />,
-      gradient: "from-purple-100 to-pink-100",
+      icon: <FaShieldAlt className="text-rose-500" />,
+      gradient: "from-rose-100 to-pink-100",
     },
   ];
 
   const engagementOptions = [
     {
       title: "Full-Time",
-      icon: <FaBuilding className="text-blue-600 text-2xl" />,
+      icon: <FaBuilding className="text-orange-600 text-2xl" />,
       description:
         "Permanent employment with dedicated focus on your organization's goals and long-term projects.",
       features: [
@@ -66,12 +66,12 @@ export default function About() {
         "Team integration",
         "Career growth",
       ],
-      color: "from-blue-50 to-blue-100",
-      border: "border-blue-200",
+      color: "from-orange-50 to-orange-100",
+      border: "border-orange-200",
     },
     {
       title: "Contract Based",
-      icon: <FaClock className="text-purple-600 text-2xl" />,
+      icon: <FaClock className="text-rose-600 text-2xl" />,
       description:
         "Fixed-term contracts for specific projects or periods with clear deliverables and timelines.",
       features: [
@@ -80,8 +80,8 @@ export default function About() {
         "Clear milestones",
         "Flexible terms",
       ],
-      color: "from-purple-50 to-purple-100",
-      border: "border-purple-200",
+      color: "from-rose-50 to-rose-100",
+      border: "border-rose-200",
     },
     {
       title: "Freelance",
@@ -102,14 +102,14 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative bg-gradient-to-br from-gray-50 via-white to-blue-50 py-20 px-4 md:px-8"
+      className="relative bg-gradient-to-br from-gray-50 via-white to-orange-50 py-20 px-4 md:px-8"
     >
       <div className="container mx-auto">
         {/* Header */}
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-3 mb-6 px-6 py-3 bg-white/90 backdrop-blur-sm rounded-full shadow-md border border-gray-200">
             <div className="relative">
-              <div className="w-8 h-8 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-full flex items-center justify-center">
+              <div className="w-8 h-8 bg-gradient-to-r from-orange-600 to-amber-500 rounded-full flex items-center justify-center">
                 <FaBriefcase className="text-white text-sm" />
               </div>
             </div>
@@ -118,23 +118,23 @@ export default function About() {
             </span>
           </div>
 
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-gray-900 via-blue-900 to-gray-900 bg-clip-text text-transparent">
+          <h1 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-gray-900 via-orange-900 to-gray-900 bg-clip-text text-transparent">
             Shivam Raj
           </h1>
 
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed mb-8">
             Building{" "}
-            <span className="font-semibold text-blue-600">
+            <span className="font-semibold text-orange-600">
               scalable web applications
             </span>{" "}
             with modern technologies. Open to{" "}
-            <span className="font-semibold text-purple-600">
+            <span className="font-semibold text-rose-600">
               full-time positions
             </span>
             ,{" "}
             <span className="font-semibold text-green-600">contract work</span>,
             and{" "}
-            <span className="font-semibold text-cyan-600">
+            <span className="font-semibold text-amber-600">
               freelance projects
             </span>
             .
@@ -146,8 +146,8 @@ export default function About() {
           <div>
             <div className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 mb-8">
               <div className="flex items-center gap-4 mb-6">
-                <div className="p-3 bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl">
-                  <FaUserTie className="text-2xl text-blue-600" />
+                <div className="p-3 bg-gradient-to-br from-orange-50 to-amber-50 rounded-xl">
+                  <FaUserTie className="text-2xl text-orange-600" />
                 </div>
                 <div>
                   <h2 className="text-2xl font-bold text-gray-900">About Me</h2>
@@ -158,7 +158,7 @@ export default function About() {
               <div className="space-y-4 text-gray-700">
                 <p className="leading-relaxed">
                   Passionate about creating{" "}
-                  <span className="font-medium text-blue-600">
+                  <span className="font-medium text-orange-600">
                     elegant solutions to complex problems
                   </span>
                   , I specialize in full-stack development with a focus on
@@ -167,7 +167,7 @@ export default function About() {
                 <p className="leading-relaxed">
                   My experience spans across various industries, helping
                   businesses{" "}
-                  <span className="font-medium text-purple-600">
+                  <span className="font-medium text-rose-600">
                     transform ideas into functional applications
                   </span>{" "}
                   that drive growth and efficiency.
@@ -192,8 +192,8 @@ export default function About() {
                       : index === 1
                       ? "border-green-200"
                       : index === 2
-                      ? "border-blue-200"
-                      : "border-purple-200"
+                      ? "border-orange-200"
+                      : "border-rose-200"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-3">
@@ -249,9 +249,9 @@ export default function About() {
             </div>
 
             {/* Current Focus */}
-            <div className="bg-gradient-to-r from-blue-50 to-cyan-50 p-8 rounded-2xl border border-blue-100">
+            <div className="bg-gradient-to-r from-orange-50 to-amber-50 p-8 rounded-2xl border border-orange-100">
               <div className="flex items-center gap-4 mb-6">
-                <div className="p-3 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-xl">
+                <div className="p-3 bg-gradient-to-r from-orange-500 to-amber-500 rounded-xl">
                   <FaRocket className="text-xl text-white" />
                 </div>
                 <div>

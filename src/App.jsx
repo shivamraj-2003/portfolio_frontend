@@ -25,10 +25,10 @@ function Portfolio() {
       <Header />
       <Home />
       <About />
+      <ProjectSection />
       <Expertise />
       <Archieve />
       <Experience />
-      <ProjectSection />
       <Certificate />
       <Contact />
       <Footer />
