@@ -1,95 +1,74 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-scroll";
-import { FaBars, FaTimes } from "react-icons/fa";
+import { profile } from "../data/portfolio";
+
+const links = [
+  ["about", "About"],
+  ["project", "Projects"],
+  ["skills", "Skills"],
+  ["experience", "Experience"],
+  ["certificates", "Certificates"],
+  ["contact", "Contact"],
+];
 
 export default function Header() {
-  const [nav, setNav] = useState(false);
-  const links = [
-    { id: 1, link: "home" },
-    { id: 2, link: "about" },
-    { id: 3, link: "project" },
-    { id: 4, link: "skills" },
-    { id: 5, link: "experience" },
-    { id: 6, link: "achievements" },
-    { id: 7, link: "certificates" },
-    { id: 8, link: "contact" },
-  ];
+  const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || "light");
 
-  const [actionButton, setActionButton] = useState({
-    title: "Download Resume",
-    link: "/Shivamraj_cv.pdf",
-  });
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  const toggle = () => setTheme(theme === "dark" ? "light" : "dark");
+  const linkCls = "cursor-pointer text-sm text-soft transition-colors hover:text-ink";
 
   return (
-    <div
-      className="fixed top-0 z-50 h-20 w-full flex items-center px-4 sm:px-8 md:px-12 lg:px-20 xl:px-32 justify-between bg-white/70 backdrop-blur-lg border-b border-white/20 shadow-sm"
-    >
-      <div>
-        <h1 className="text-2xl font-black bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
-          Shivam Raj
-        </h1>
-      </div>
-      
-      <ul className="hidden md:flex items-center space-x-2">
-        {links.map(({ id, link }) => (
-          <li
-            key={id}
-            className="px-4 cursor-pointer capitalize font-semibold text-gray-600 hover:text-orange-600 transition-colors duration-300"
-          >
-            <Link to={link} smooth duration={500} offset={-80}>
-              {link}
+    <header className="fixed top-0 z-50 w-full border-b border-line bg-bg">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+        <Link to="home" smooth duration={400} className="cursor-pointer font-medium text-ink">
+          {profile.name}
+        </Link>
+
+        <nav className="hidden items-center gap-6 md:flex" aria-label="Sections">
+          {links.map(([id, label]) => (
+            <Link key={id} to={id} smooth duration={400} offset={-64} className={linkCls}>
+              {label}
             </Link>
-          </li>
-        ))}
-      </ul>
-
-      <div className="hidden md:flex items-center">
-        <a
-          href={actionButton.link}
-          className="px-6 py-2.5 font-bold text-white bg-gradient-to-r from-orange-600 to-red-600 rounded-full shadow-lg shadow-orange-600/20 hover:shadow-orange-600/40 hover:scale-105 active:scale-95 transition-all duration-300"
-          download
-        >
-          {actionButton.title}
-        </a>
-      </div>
-
-      <div
-        onClick={() => setNav(!nav)}
-        className="cursor-pointer pr-4 z-50 text-gray-600 md:hidden"
-      >
-        {nav ? <FaTimes size={25} /> : <FaBars size={25} />}
-      </div>
-
-      {nav && (
-        <ul className="flex flex-col justify-center items-center absolute top-0 left-0 w-full h-screen bg-white/95 backdrop-blur-2xl text-gray-800 z-40 space-y-8 animate-fadeIn">
-          {links.map(({ id, link }) => (
-            <li
-              key={id}
-              className="cursor-pointer capitalize text-3xl font-bold hover:text-orange-600 transition-colors duration-300"
-            >
-              <Link
-                onClick={() => setNav(!nav)}
-                to={link}
-                smooth
-                duration={500}
-                offset={-80}
-              >
-                {link}
-              </Link>
-            </li>
           ))}
-          <li className="pt-4">
-            <a
-              href={actionButton.link}
-              className="px-10 py-4 font-bold text-white bg-gradient-to-r from-orange-600 to-red-600 rounded-full shadow-xl shadow-orange-600/30 text-xl"
-              download
-              onClick={() => setNav(false)}
-            >
-              {actionButton.title}
-            </a>
-          </li>
-        </ul>
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <button onClick={toggle} className={`${linkCls} h-9 rounded-lg border border-line px-3`} aria-label="Toggle color theme">
+            {theme === "dark" ? "Light" : "Dark"}
+          </button>
+          <a href="/Shivamraj_cv.pdf" download className="hidden h-9 items-center rounded-lg bg-accent px-4 text-sm font-medium text-accent-ink transition-opacity hover:opacity-90 md:inline-flex">
+            Resume
+          </a>
+          <button onClick={() => setOpen(!open)} className="h-9 rounded-lg border border-line px-3 text-sm text-ink md:hidden" aria-expanded={open}>
+            {open ? "Close" : "Menu"}
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <nav className="border-t border-line bg-bg px-6 py-4 md:hidden" aria-label="Sections">
+          <ul className="flex flex-col gap-1">
+            {links.map(([id, label]) => (
+              <li key={id}>
+                <Link to={id} smooth duration={400} offset={-64} onClick={() => setOpen(false)} className="block cursor-pointer py-2 text-ink">
+                  {label}
+                </Link>
+              </li>
+            ))}
+            <li className="pt-2">
+              <a href="/Shivamraj_cv.pdf" download className="inline-flex h-10 items-center rounded-lg bg-accent px-4 text-sm font-medium text-accent-ink">
+                Resume
+              </a>
+            </li>
+          </ul>
+        </nav>
       )}
-    </div>
+    </header>
   );
 }

@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { FaUser } from "react-icons/fa";
 
 const VisitorPrompt = () => {
   const [show, setShow] = useState(false);
@@ -33,38 +32,27 @@ const VisitorPrompt = () => {
   if (!show) return null;
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 transform transition-all animate-in fade-in zoom-in duration-300">
-        <div className="text-center mb-6">
-          <div className="bg-orange-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-orange-500 text-2xl">
-            <FaUser />
-          </div>
-          <h2 className="text-2xl font-bold text-gray-800">Welcome to my Portfolio!</h2>
-          <p className="text-gray-600 mt-2">May I know who's visiting?</p>
-        </div>
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-labelledby="visitor-title">
+      <div className="w-full max-w-sm rounded-xl border border-line bg-bg p-6">
+        <h2 id="visitor-title" className="text-lg font-medium text-ink">Who is visiting?</h2>
+        <p className="mt-1 text-sm text-mute">Your name helps me see which visits come from people I know. Optional.</p>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <input
             type="text"
-            placeholder="Enter your name"
-            className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none transition"
+            placeholder="Name"
+            aria-label="Your name"
+            className="w-full rounded-lg border border-line bg-surface px-4 py-3 text-ink placeholder:text-mute"
             value={name}
             onChange={(e) => setName(e.target.value)}
             autoFocus
           />
-          <div className="flex space-x-3">
-            <button
-              type="button"
-              onClick={handleSkip}
-              className="flex-1 px-4 py-3 text-gray-500 font-semibold hover:bg-gray-100 rounded-xl transition"
-            >
+          <div className="flex justify-end gap-3">
+            <button type="button" onClick={handleSkip} className="h-10 rounded-lg px-4 text-sm text-soft transition-colors hover:bg-surface">
               Skip
             </button>
-            <button
-              type="submit"
-              className="flex-1 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-4 py-3 rounded-xl shadow-lg shadow-orange-200 transition"
-            >
-              Let's Go
+            <button type="submit" className="h-10 rounded-lg bg-accent px-4 text-sm font-medium text-accent-ink transition-opacity hover:opacity-90">
+              Continue
             </button>
           </div>
         </form>

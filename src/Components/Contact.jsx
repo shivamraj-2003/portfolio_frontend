@@ -1,84 +1,68 @@
 import React from "react";
+import { profile } from "../data/portfolio";
+import { Section } from "./ui";
+
+const field = "mt-1 w-full rounded-lg border border-line bg-surface px-4 py-3 text-ink placeholder:text-mute";
 
 export default function Contact() {
-  const handleEmailClick = (e) => {
+  const send = (e) => {
     e.preventDefault();
-    const formData = new FormData(e.target);
-    const name = formData.get("from_name");
-    const email = formData.get("from_email");
-    const message = formData.get("message");
-    
-    const mailtoLink = `mailto:rajshivam05012003@gmail.com?subject=Portfolio Contact from ${name}&body=From: ${name} (${email})%0D%0A%0D%0A${message}`;
-    window.location.href = mailtoLink;
+    const d = new FormData(e.target);
+    const subject = encodeURIComponent(`Portfolio contact from ${d.get("from_name")}`);
+    const body = encodeURIComponent(`From: ${d.get("from_name")} (${d.get("from_email")})\n\n${d.get("message")}`);
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
   };
 
   return (
-    <div name="contact" className="bg-gradient-to-b from-gray-50 to-gray-200 py-20 px-4">
-      <div className="max-w-6xl mx-auto">
-        <h1 className="text-5xl text-center font-extrabold mb-16 text-gray-800 tracking-tight">
-          Get In Touch
-        </h1>
-
-        <div className="max-w-2xl mx-auto bg-white/40 backdrop-blur-xl p-10 rounded-3xl shadow-2xl border border-white/40">
-          <p className="text-center text-gray-600 mb-10 text-lg">
-            Feel free to reach out for collaborations or just a friendly hello!
-          </p>
-          
-          <form
-            onSubmit={handleEmailClick}
-            className="space-y-6"
-          >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <label className="block text-sm font-semibold text-gray-700 ml-1">Name</label>
-                <input
-                  type="text"
-                  name="from_name"
-                  required
-                  placeholder="Your Name"
-                  className="w-full px-5 py-4 bg-white/50 border border-white/60 rounded-2xl focus:ring-2 focus:ring-orange-500 focus:bg-white transition-all duration-300 outline-none"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <label className="block text-sm font-semibold text-gray-700 ml-1">Email</label>
-                <input
-                  type="email"
-                  name="from_email"
-                  required
-                  placeholder="your@email.com"
-                  className="w-full px-5 py-4 bg-white/50 border border-white/60 rounded-2xl focus:ring-2 focus:ring-orange-500 focus:bg-white transition-all duration-300 outline-none"
-                />
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <label className="block text-sm font-semibold text-gray-700 ml-1">Message</label>
-              <textarea
-                name="message"
-                rows="5"
-                required
-                placeholder="How can I help you?"
-                className="w-full px-5 py-4 bg-white/50 border border-white/60 rounded-2xl focus:ring-2 focus:ring-orange-500 focus:bg-white transition-all duration-300 outline-none resize-none"
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="w-full bg-gradient-to-r from-orange-600 to-red-600 text-white font-bold py-4 rounded-2xl shadow-lg hover:shadow-orange-500/30 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 text-lg"
-            >
-              Send Message
-            </button>
-          </form>
-          
-          <div className="mt-12 text-center">
-            <p className="text-gray-500 text-sm">Direct Email</p>
-            <a href="mailto:rajshivam05012003@gmail.com" className="text-orange-600 font-medium hover:underline">
-              rajshivam05012003@gmail.com
-            </a>
+    <Section id="contact" kicker="07 / Contact" title="Tell me what you are building" intro="Send a message and it opens in your mail app, or write to me directly.">
+      <div className="grid gap-12 md:grid-cols-[1.2fr_1fr]">
+        <form onSubmit={send} className="space-y-5">
+          <div className="grid gap-5 sm:grid-cols-2">
+            <label className="block text-sm text-soft">
+              Name
+              <input name="from_name" required className={field} />
+            </label>
+            <label className="block text-sm text-soft">
+              Email
+              <input type="email" name="from_email" required className={field} />
+            </label>
           </div>
-        </div>
+          <label className="block text-sm text-soft">
+            Message
+            <textarea name="message" rows="5" required className={`${field} resize-none`} />
+          </label>
+          <button type="submit" className="h-11 rounded-lg bg-accent px-5 text-sm font-medium text-accent-ink transition-opacity hover:opacity-90 active:scale-[0.98]">
+            Send message
+          </button>
+        </form>
+
+        <dl className="space-y-6 text-sm">
+          <div>
+            <dt className="font-mono text-mute">Email</dt>
+            <dd className="mt-1">
+              <a href={`mailto:${profile.email}`} className="text-accent underline-offset-4 hover:underline">
+                {profile.email}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt className="font-mono text-mute">Phone</dt>
+            <dd className="mt-1 font-mono text-ink">{profile.phone}</dd>
+          </div>
+          {profile.socials
+            .filter((s) => s.label !== "Email")
+            .map((s) => (
+              <div key={s.label}>
+                <dt className="font-mono text-mute">{s.label}</dt>
+                <dd className="mt-1">
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-accent underline-offset-4 hover:underline">
+                    {s.href.replace("https://", "")}
+                  </a>
+                </dd>
+              </div>
+            ))}
+        </dl>
       </div>
-    </div>
+    </Section>
   );
 }
