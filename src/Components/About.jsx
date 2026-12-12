@@ -34,7 +34,7 @@ export default function About() {
             tables, real-time updates and permissions that do what they say.
           </p>
           <p>
-            I have also freelanced since 2024, building retail and hotel platforms, an HRMS with face-match attendance and offline
+            I have also freelanced since 2022, building retail and hotel platforms, an HRMS with face-match attendance and offline
             desktop ERPs for clients. I am now moving into agentic AI workflows with LLM APIs.
           </p>
 

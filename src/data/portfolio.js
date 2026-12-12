@@ -9,7 +9,7 @@ export const profile = {
   email: "rajshivam05012003@gmail.com",
   phone: "+91 6201672113",
   summary:
-    "I build B2B SaaS platforms, ERPs and AI-assisted workflows with Next.js, React, TypeScript, FastAPI and PostgreSQL. Software Engineer at Revomo (USA) and freelance developer since 2024.",
+    "I build B2B SaaS platforms, ERPs and AI-assisted workflows with Next.js, React, TypeScript, FastAPI and PostgreSQL. Software Engineer at Revomo (USA) and freelance developer since 2022.",
   socials: [
     { label: "GitHub", href: "https://github.com/shivamraj-2003" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/shivam-raj-b8a680230/" },
@@ -21,7 +21,7 @@ export const stats = [
   { value: "20+", label: "Products built", note: "SaaS, ERP, mobile, desktop" },
   { value: "~1,000", label: "API routes", note: "counted in the backend repos" },
   { value: "~500k", label: "Lines of code", note: "across the repos listed below" },
-  { value: "2+", label: "Years building", note: "freelance since 2024, employed since 2025" },
+  { value: "4+", label: "Years building", note: "freelance since 2022, employed since 2025" },
 ];
 
 export const experience = [
@@ -66,7 +66,7 @@ export const experience = [
   {
     role: "Freelance Full-Stack Developer",
     company: "Self-employed",
-    period: "2024 – Present",
+    period: "2022 – Present",
     meta: "Remote · Alongside full-time roles",
     points: [
       "Design, build and ship full-stack products for small-business clients: retail and hotel platforms, an HRMS with face-match attendance, offline desktop ERPs and workflow automation.",
