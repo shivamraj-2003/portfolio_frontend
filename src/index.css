@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Theme: warm paper + ink green (light), graphite + soft green (dark) */
+/* Theme: warm paper + ink green (light), graphite + soft green (dark) with full shadcn/ui tokens */
 :root {
   --bg: #f6f4ee;
   --surface: #fbfaf6;
@@ -10,41 +10,94 @@
   --ink: #1b1b18;
   --soft: #4a4a44;
   --mute: #6b6b63;
-  --accent: #1f6f50;
   --accent-ink: #f6f4ee;
+
+  --background: 45 29% 95%;
+  --foreground: 60 6% 10%;
+  --card: 48 45% 98%;
+  --card-foreground: 60 6% 10%;
+  --popover: 48 45% 98%;
+  --popover-foreground: 60 6% 10%;
+  --primary: 157 56% 28%;
+  --primary-foreground: 45 29% 95%;
+  --secondary: 44 20% 90%;
+  --secondary-foreground: 60 6% 14%;
+  --muted: 44 18% 91%;
+  --muted-foreground: 60 4% 40%;
+  --accent: 154 28% 91%;
+  --accent-foreground: 157 56% 22%;
+  --destructive: 0 72% 48%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 60 6% 10% / 0.12;
+  --input: 60 6% 10% / 0.16;
+  --ring: 157 56% 28%;
+  --radius: 0.75rem;
 }
 
-[data-theme="dark"] {
-  --bg: #141413;
-  --surface: #1c1c1a;
+[data-theme="dark"],
+.dark {
+  --bg: #121211;
+  --surface: #1a1a18;
   --line: rgba(246, 244, 238, 0.12);
   --ink: #ece9e2;
   --soft: #b5b3a9;
   --mute: #8c8a80;
-  --accent: #5fb38f;
   --accent-ink: #0e1f18;
+
+  --background: 60 4% 7%;
+  --foreground: 42 22% 91%;
+  --card: 60 4% 10%;
+  --card-foreground: 42 22% 91%;
+  --popover: 60 4% 10%;
+  --popover-foreground: 42 22% 91%;
+  --primary: 154 36% 54%;
+  --primary-foreground: 155 38% 9%;
+  --secondary: 60 4% 15%;
+  --secondary-foreground: 42 22% 91%;
+  --muted: 60 4% 15%;
+  --muted-foreground: 50 5% 56%;
+  --accent: 154 22% 17%;
+  --accent-foreground: 154 42% 72%;
+  --destructive: 0 62% 42%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 45 20% 94% / 0.11;
+  --input: 45 20% 94% / 0.16;
+  --ring: 154 36% 54%;
 }
 
-html {
-  scroll-behavior: smooth;
-  background: var(--bg);
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: hsl(var(--background));
+  }
+
+  body {
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
 }
 
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: "IBM Plex Sans", system-ui, sans-serif;
-  font-variant-numeric: tabular-nums;
-  -webkit-font-smoothing: antialiased;
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, hsl(var(--foreground) / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--foreground) / 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid hsl(var(--ring));
   outline-offset: 2px;
 }
 

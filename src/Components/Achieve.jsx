@@ -1,5 +1,3 @@
-import React from 'react';
-
 const Achieve = ({ title, description }) => {
     return (
         <div name="achievements" className="max-w-xl mx-auto mb-8">

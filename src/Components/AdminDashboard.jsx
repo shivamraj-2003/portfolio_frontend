@@ -1,8 +1,12 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useSnackbar } from "notistack";
-import { FaUserFriends, FaMobileAlt, FaDesktop, FaSignOutAlt } from "react-icons/fa";
+import { ArrowLeft, LogOut, Monitor, Smartphone, Users } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/Components/ui/card";
+import { Button } from "@/Components/ui/button";
+import { Badge } from "@/Components/ui/badge";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/Components/ui/table";
 
 const AdminDashboard = () => {
   const [analytics, setAnalytics] = useState(null);
@@ -43,102 +47,124 @@ const AdminDashboard = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-orange-500"></div>
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <div className="h-10 w-10 animate-spin rounded-full border-2 border-border border-t-primary" />
       </div>
     );
   }
 
+  const desktopVisits = analytics?.visits?.filter((v) => v.device === "desktop").length ?? 0;
+  const mobileVisits = analytics?.visits?.filter((v) => v.device === "mobile").length ?? 0;
+
   return (
-    <div className="min-h-screen bg-gray-50 p-4 md:p-8">
-      <div className="max-w-6xl mx-auto">
-        <div className="flex justify-between items-center mb-10">
-          <h1 className="text-3xl font-bold text-gray-800">Analytics Dashboard</h1>
-          <button
-            onClick={handleLogout}
-            className="flex items-center space-x-2 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition duration-300"
-          >
-            <FaSignOutAlt />
-            <span>Logout</span>
-          </button>
+    <div className="min-h-screen bg-background p-4 md:p-8">
+      <div className="mx-auto max-w-6xl space-y-8">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-1">
+            <Button variant="ghost" size="sm" asChild className="-ml-3 text-muted-foreground">
+              <Link to="/">
+                <ArrowLeft className="h-4 w-4" />
+                Back to portfolio
+              </Link>
+            </Button>
+            <h1 className="text-3xl font-semibold tracking-tight text-foreground">Analytics Dashboard</h1>
+          </div>
+
+          <Button variant="destructive" size="sm" onClick={handleLogout}>
+            <LogOut className="h-4 w-4" />
+            Logout
+          </Button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-          <div className="bg-white p-6 rounded-2xl shadow-md border-l-4 border-blue-500 flex items-center space-x-4">
-            <div className="bg-blue-100 p-3 rounded-full text-blue-500 text-2xl">
-              <FaUserFriends />
-            </div>
-            <div>
-              <p className="text-sm text-gray-500 uppercase font-semibold">Total Visits</p>
-              <p className="text-2xl font-bold">{analytics?.total_visits}</p>
-            </div>
-          </div>
-          <div className="bg-white p-6 rounded-2xl shadow-md border-l-4 border-green-500 flex items-center space-x-4">
-            <div className="bg-green-100 p-3 rounded-full text-green-500 text-2xl">
-              <FaDesktop />
-            </div>
-            <div>
-              <p className="text-sm text-gray-500 uppercase font-semibold">Desktop Visits</p>
-              <p className="text-2xl font-bold">
-                {analytics?.visits.filter((v) => v.device === "desktop").length}
-              </p>
-            </div>
-          </div>
-          <div className="bg-white p-6 rounded-2xl shadow-md border-l-4 border-purple-500 flex items-center space-x-4">
-            <div className="bg-purple-100 p-3 rounded-full text-purple-500 text-2xl">
-              <FaMobileAlt />
-            </div>
-            <div>
-              <p className="text-sm text-gray-500 uppercase font-semibold">Mobile Visits</p>
-              <p className="text-2xl font-bold">
-                {analytics?.visits.filter((v) => v.device === "mobile").length}
-              </p>
-            </div>
-          </div>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          <Card>
+            <CardContent className="flex items-center gap-4 p-6">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent text-primary">
+                <Users className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Total Visits</p>
+                <p className="mt-1 font-mono text-2xl font-semibold text-foreground">{analytics?.total_visits ?? 0}</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardContent className="flex items-center gap-4 p-6">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent text-primary">
+                <Monitor className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Desktop Visits</p>
+                <p className="mt-1 font-mono text-2xl font-semibold text-foreground">{desktopVisits}</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardContent className="flex items-center gap-4 p-6">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent text-primary">
+                <Smartphone className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Mobile Visits</p>
+                <p className="mt-1 font-mono text-2xl font-semibold text-foreground">{mobileVisits}</p>
+              </div>
+            </CardContent>
+          </Card>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-200">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead className="bg-gray-50">
-                <tr>
-                  <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase">Visitor Name</th>
-                  <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase">Section</th>
-                  <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase">Device</th>
-                  <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase">IP Address</th>
-                  <th className="px-6 py-4 text-xs font-semibold text-gray-500 uppercase">Time</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200">
-                {analytics?.visits.map((visit) => (
-                  <tr key={visit.id} className="hover:bg-gray-50 transition duration-150">
-                    <td className="px-6 py-4">
-                      <div className="flex items-center">
-                        <div className="h-8 w-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-bold mr-3">
+        <Card className="overflow-hidden">
+          <CardHeader className="border-b border-border bg-muted/30">
+            <CardTitle className="text-base">Recent Visits</CardTitle>
+          </CardHeader>
+          <CardContent className="p-0">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Visitor Name</TableHead>
+                  <TableHead>Section</TableHead>
+                  <TableHead>Device</TableHead>
+                  <TableHead>IP Address</TableHead>
+                  <TableHead>Time</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {analytics?.visits?.map((visit) => (
+                  <TableRow key={visit.id}>
+                    <TableCell>
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-accent font-mono text-xs font-semibold text-primary">
                           {visit.visitor_name.charAt(0).toUpperCase()}
                         </div>
-                        <span className="font-medium text-gray-900">{visit.visitor_name}</span>
+                        <span className="font-medium text-foreground">{visit.visitor_name}</span>
                       </div>
-                    </td>
-                    <td className="px-6 py-4">
-                      <span className="bg-orange-100 text-orange-600 px-3 py-1 rounded-full text-xs font-medium">
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant="accent" className="font-mono text-xs">
                         {visit.section}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                      <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+                        {visit.device === "desktop" ? (
+                          <Monitor className="h-3.5 w-3.5" />
+                        ) : (
+                          <Smartphone className="h-3.5 w-3.5" />
+                        )}
+                        <span className="capitalize">{visit.device}</span>
                       </span>
-                    </td>
-                    <td className="px-6 py-4 text-gray-600 flex items-center space-x-2">
-                      {visit.device === "desktop" ? <FaDesktop /> : <FaMobileAlt />}
-                      <span>{visit.device}</span>
-                    </td>
-                    <td className="px-6 py-4 text-gray-600 font-mono text-sm">{visit.ip_address}</td>
-                    <td className="px-6 py-4 text-gray-500 text-sm">
+                    </TableCell>
+                    <TableCell className="font-mono text-xs text-muted-foreground">{visit.ip_address}</TableCell>
+                    <TableCell className="text-xs text-muted-foreground">
                       {new Date(visit.created_at).toLocaleString()}
-                    </td>
-                  </tr>
+                    </TableCell>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );
